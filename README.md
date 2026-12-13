@@ -6,6 +6,14 @@
 
 **项目主页**：https://ivan666jjj.github.io/open-ai-film/
 
+## 作品墙
+
+任何人的 AI 影像都可以提交上墙，不限于本项目出品的片子：
+
+- 只要求：署名、明确授权、一句模型自述（写“其他/自研”也可以）。
+- 提交入口：[提交作品](https://github.com/Ivan666jjj/open-ai-film/issues/new?template=submit-film.yml)；合入后出现在 [作品墙](https://ivan666jjj.github.io/open-ai-film/)。
+- 数据在 [`data/films.json`](data/films.json)，一条 JSON 对应一张卡片。
+
 ## 第一个样本
 
 概念片 01《滞纳金》：1997 年录像带店，40 个 setup / 96 条 5 秒镜。设定、镜表与规范见 [concept-film](concept-film/)。
@@ -24,7 +32,9 @@
 
 每个镜头至少三票通过才进片。所有评审记录公开。
 
-## 制作流程（静帧优先）
+## 制作流程（参考栈，可替换）
+
+以下只是我们在短剧里验证过的搭法，**不强制**；用别的模型、别的软件、纯实拍加 AI 后期都可以。
 
 1. **剧本与分镜**：一镜一动作 + 一微反应，5 秒一镜。
 2. **静帧**：Qwen-Image 3.0 Pro，多参考图、固定 seed、统一负向词。
