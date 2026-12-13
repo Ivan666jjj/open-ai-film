@@ -1,0 +1,25 @@
+name: 提交静帧
+description: 认领一镜，提交静帧与生成参数
+labels: [still]
+body:
+  - type: input
+    id: shot
+    attributes: {label: 镜号, placeholder: S10b}
+    validations: {required: true}
+  - type: textarea
+    id: files
+    attributes: {label: 图片链接, description: 直接拖入图片或给出链接}
+    validations: {required: true}
+  - type: textarea
+    id: params
+    attributes: {label: 生成参数, description: 模型与版本、参考图顺序、seed、分辨率、负向词}
+    validations: {required: true}
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 自检
+      options:
+        - label: 画面内无文字、无品牌标识
+        - label: 人数与镜表一致
+        - label: 手部结构正常
+        - label: 已标注“AI 生成”

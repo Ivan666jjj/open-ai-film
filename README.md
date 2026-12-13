@@ -6,6 +6,10 @@
 
 **项目主页**：https://ivan666jjj.github.io/open-ai-film/
 
+## 第一个样本
+
+概念片 01《滞纳金》：1997 年录像带店，40 个 setup / 96 条 5 秒镜。设定、镜表与规范见 [concept-film](concept-film/)。
+
 ## 怎么参与
 
 | 角色 | 做什么 | 入口 |
