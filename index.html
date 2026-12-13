@@ -41,6 +41,7 @@ a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(156,61,4
 a:hover{border-bottom-color:var(--accent)}
 footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;
   font-size:13.5px;color:var(--dim);display:flex;gap:18px;flex-wrap:wrap}
+video{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:#000;margin:0 0 12px}
 </style>
 <div class="wrap">
 <header>
@@ -48,6 +49,16 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;
   <h1>开放 AI 电影计划<small>一部所有人一起做、也属于所有人的电影</small></h1>
   <p class="lead">我们把这几年积累的 AI 影像工具链打开：剧本、分镜、角色设定、静帧、镜头、配音、配乐、混音，每一个环节都公开规范、公开进度、公开署名。任何人都可以贡献一个镜头、一句台词、一段声音，或者只投一票。</p>
 </header>
+
+<section>
+  <h2>00 · 首支预告</h2>
+  <video controls playsinline preload="metadata" poster="media/trailer-30s.jpg">
+    <source src="media/trailer-30s.mp4" type="video/mp4">
+    你的浏览器不支持视频播放，<a href="media/trailer-30s.mp4">直接下载</a>。
+  </video>
+  <p class="mono">《滞纳金》Late Fees · 30 秒 · 720P · 静帧优先管线 · AI 生成</p>
+  <p>这是概念片 01 的第一支样片：全部画面由公开静帧与图生视频完成，用来验证“全球共创 + 静帧优先”的管线。完整设定、镜表与制作规范见 <a href="https://github.com/Ivan666jjj/open-ai-film/tree/main/concept-film">concept-film</a>。</p>
+</section>
 
 <section>
   <h2>01 · 怎么参与</h2>
