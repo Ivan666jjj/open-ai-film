@@ -14,6 +14,10 @@
 - 提交入口：[提交作品](https://github.com/Ivan666jjj/open-ai-film/issues/new?template=submit-film.yml)；合入后出现在 [作品墙](https://ivan666jjj.github.io/open-ai-film/)。
 - 数据在 [`data/films.json`](data/films.json)，一条 JSON 对应一张卡片。
 
+## 认领中
+
+- [Issue #1：认领《滞纳金》剩余 15 张静帧（S10c–S16b）](https://github.com/Ivan666jjj/open-ai-film/issues/1)
+
 ## 第一个样本
 
 概念片 01《滞纳金》：1997 年录像带店，40 个 setup / 96 条 5 秒镜。设定、镜表与规范见 [concept-film](concept-film/)。
