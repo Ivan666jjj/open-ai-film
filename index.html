@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
 <title>开放 AI 电影计划 · Open AI Film</title>
 <meta name="description" content="用开源协作的方式做一部电影：全球共创剧本、分镜、静帧、声音与成片。">
 <meta property="og:title" content="开放 AI 电影计划 · Open AI Film">
@@ -29,6 +30,7 @@ p{margin:0 0 14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .card h4{margin:0 0 6px;font-size:17px}
 .card p{margin:0;font-size:14.5px;color:#4a4239}
+.card p.meta{font-size:13px;color:#8a7f70;margin-top:6px}
 ol,ul{margin:0 0 14px;padding-left:1.3em}
 li{margin:6px 0}
 .mono{font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim)}
@@ -117,9 +119,23 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;
 </footer>
 
 <script>
-fetch('data/films.json').then(r=>r.json()).then(d=>{
+fetch('data/films.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
   const el=document.getElementById('films'); if(!el) return;
-  el.innerHTML=(d.films||[]).map(f=>'<div class="card"><h4>'+f.title+'</h4><p>'+(f.note||'')+'</p><p style="font-size:13px;color:#8a7f70">'+f.author+' · '+f.duration+' · '+f.status+' · '+f.license+'</p><p style="font-size:13px">模型：'+f.models+'</p><a href="'+f.url+'">查看 →</a></div>').join('');
+  const txt=v=>String(v==null?'':v);
+  (d.films||[]).forEach(f=>{
+    const card=document.createElement('div'); card.className='card';
+    const h=document.createElement('h4'); h.textContent=txt(f.title); card.appendChild(h);
+    const p=document.createElement('p'); p.textContent=txt(f.note); card.appendChild(p);
+    const meta=document.createElement('p'); meta.className='meta';
+    meta.textContent=[f.author,f.duration,f.status,f.license].map(txt).filter(Boolean).join(' · ');
+    card.appendChild(meta);
+    const mod=document.createElement('p'); mod.className='meta'; mod.textContent='模型：'+txt(f.models); card.appendChild(mod);
+    const u=txt(f.url);
+    if(/^https:\/\//.test(u)){
+      const a=document.createElement('a'); a.href=u; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='查看 →'; card.appendChild(a);
+    }
+    el.appendChild(card);
+  });
 }).catch(()=>{});
 </script>
 </div>
