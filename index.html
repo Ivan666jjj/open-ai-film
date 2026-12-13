@@ -60,8 +60,15 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;
 </section>
 
 <section>
-  <h2>02 · 制作流程与模型</h2>
-  <p>流程是“静帧优先”：先把每一镜的构图与人物定死，再让视频模型只负责运动。这条链我们在自己的短剧里跑通过，现在把它完全打开。</p>
+  <h2>02 · 作品墙</h2>
+  <p>任何人的 AI 影像都可以上墙。我们只要求三件事：署名、明确授权、一句模型自述——用什么模型完全自由。</p>
+  <div class="grid" id="films"></div>
+  <p><a href="https://github.com/Ivan666jjj/open-ai-film/issues/new?template=submit-film.yml">提交你的作品 →</a></p>
+</section>
+
+<section>
+  <h2>03 · 制作流程与模型（参考栈）</h2>
+  <p>下面是我们在短剧里跑通的“静帧优先”参考栈——<b>只是参考，不强制</b>。你完全可以用别的模型、别的软件、甚至纯实拍加 AI 后期；作品墙只看成品与署名。</p>
   <ol>
     <li><b>剧本与分镜</b>：36–96 镜的镜表，一镜一动作 + 一微反应。</li>
     <li><b>静帧</b>：Qwen-Image 3.0 Pro（多参考图、固定 seed、负向词规范）。</li>
@@ -75,7 +82,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;
 </section>
 
 <section>
-  <h2>03 · 路线图</h2>
+  <h2>04 · 路线图</h2>
   <div class="grid">
     <div class="card"><h4>第一步 · 概念片</h4><p>3–5 分钟，完整走通“剧本 → 静帧 → 视频 → 声音 → 成片”。用来验证协作管线，不追求长片。</p></div>
     <div class="card"><h4>第二步 · 展映</h4><p>投递线上影展与短片节；如需在国内平台发布，按网络视听节目备案流程走，并加 AI 生成标识。</p></div>
@@ -84,7 +91,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;
 </section>
 
 <section>
-  <h2>04 · 合规与边界</h2>
+  <h2>05 · 合规与边界</h2>
   <div class="note">
     <p><b>本项目不发起众筹、不承诺院线上映、不承诺任何经济回报。</b>参与是贡献与署名，不是投资。</p>
   </div>
@@ -97,7 +104,7 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;
 </section>
 
 <section>
-  <h2>05 · 现在开始</h2>
+  <h2>06 · 现在开始</h2>
   <p>仓库已经开放。先读贡献指南，再从“好点子”“一个镜头”“一句台词”里挑最小的那一步。</p>
   <p><a href="https://github.com/Ivan666jjj/open-ai-film/tree/main/concept-film">概念片 01《滞纳金》· 设定、镜表与制作规范 →</a></p>
   <p class="mono">github.com/Ivan666jjj/open-ai-film</p>
@@ -108,5 +115,12 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;
   <span>发起人 严毓焕（Ivan666jjj）</span>
   <span>CC BY-SA 4.0 · 代码 MIT</span>
 </footer>
+
+<script>
+fetch('data/films.json').then(r=>r.json()).then(d=>{
+  const el=document.getElementById('films'); if(!el) return;
+  el.innerHTML=(d.films||[]).map(f=>'<div class="card"><h4>'+f.title+'</h4><p>'+(f.note||'')+'</p><p style="font-size:13px;color:#8a7f70">'+f.author+' · '+f.duration+' · '+f.status+' · '+f.license+'</p><p style="font-size:13px">模型：'+f.models+'</p><a href="'+f.url+'">查看 →</a></div>').join('');
+}).catch(()=>{});
+</script>
 </div>
 </html>

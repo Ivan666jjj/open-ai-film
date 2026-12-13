@@ -1,0 +1,41 @@
+name: 提交作品
+description: 把你的 AI 影像放上作品墙
+labels: [submission]
+body:
+  - type: input
+    id: title
+    attributes: {label: 作品名, placeholder: 滞纳金 Late Fees}
+    validations: {required: true}
+  - type: input
+    id: author
+    attributes: {label: 署名, description: 真名 / 化名 / 匿名}
+    validations: {required: true}
+  - type: input
+    id: duration
+    attributes: {label: 时长, placeholder: "3:20"}
+    validations: {required: true}
+  - type: input
+    id: url
+    attributes: {label: 观看或仓库链接, description: 视频链接、仓库或作品页}
+    validations: {required: true}
+  - type: input
+    id: models
+    attributes: {label: 用了什么模型, description: 自由填写，可写“其他/自研”}
+    validations: {required: true}
+  - type: dropdown
+    id: license
+    attributes:
+      label: 授权
+      options: [CC BY-SA 4.0, CC BY 4.0, 保留所有权利, 其他（请在说明里写）]
+    validations: {required: true}
+  - type: textarea
+    id: note
+    attributes: {label: 一句话介绍}
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 内容合法合规，不含侵权素材与真实人物肖像
+        - label: 已标注“AI 生成”
+        - label: 同意按所选授权在作品墙公开

@@ -1,0 +1,18 @@
+{
+  "updated": "2026-12-13",
+  "films": [
+    {
+      "id": "late-fees",
+      "title": "滞纳金 Late Fees",
+      "author": "Ivan666jjj",
+      "duration": "3:20",
+      "year": 2026,
+      "status": "制作中",
+      "models": "Qwen-Image 3.0 Pro · MiniMax H3 · ACE-Step",
+      "license": "CC BY-SA 4.0",
+      "ai": true,
+      "url": "https://github.com/Ivan666jjj/open-ai-film/tree/main/concept-film",
+      "note": "1997 年录像带店，5 个角色、2 个场景；静帧优先管线的第一个开源样本。"
+    }
+  ]
+}
