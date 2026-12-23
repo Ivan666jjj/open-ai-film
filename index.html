@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="zh-CN">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://ymy-ai-guide.pages.dev; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://ymy-ai-guide.pages.dev https://cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
 <title>开放 AI 电影计划 · Open AI Film</title>
 <meta name="description" content="用开源协作的方式做一部电影：全球共创剧本、分镜、静帧、声音与成片。">
 <meta property="og:title" content="开放 AI 电影计划 · Open AI Film">
@@ -43,6 +44,8 @@ footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px;
   font-size:13.5px;color:var(--dim);display:flex;gap:18px;flex-wrap:wrap}
 video{display:block;width:100%;border:1px solid var(--line);border-radius:12px;background:#000;margin:0 0 12px}
 </style>
+</head>
+<body>
 <div class="wrap">
 <header>
   <div class="kicker">Open Source · AI Film · 2026</div>
@@ -151,4 +154,5 @@ fetch('data/films.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
 </script>
 </div>
 <script defer src="/hit-ymy.js"></script>
+</body>
 </html>
